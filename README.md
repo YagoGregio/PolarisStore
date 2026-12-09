@@ -52,7 +52,7 @@ O script `database/polarisStore.sql` cria o banco `polarisStore` com as tabelas 
 | `categorias` | Categorias dos produtos |
 | `produtos` | Produtos à venda, com preço, imagem e flag `ativo` |
 | `variacoes` | Tamanho, cor e estoque de cada produto |
-| `formas_pagamentos` | Formas de pagamento aceitas |
+| `formas_pagamento` | Formas de pagamento aceitas |
 | `pedidos` | Pedidos com status, frete e total |
 | `itens_pedido` | Itens de cada pedido, com quantidade e preço unitário |
 
