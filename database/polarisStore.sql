@@ -166,3 +166,19 @@ INSERT INTO itens_pedido
 (4, 12, 1, 199.90),
 (5, 10, 1, 149.90),
 (5, 16, 1, 159.90);
+
+SELECT * FROM clientes;
+
+SELECT * FROM enderecos;
+
+SELECT * FROM categorias;
+
+SELECT * FROM produtos;
+
+SELECT * FROM variacoes;
+
+SELECT * FROM formas_pagamento;
+
+SELECT * FROM pedidos;
+
+SELECT * FROM itens_pedido;
