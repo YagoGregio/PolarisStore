@@ -1,0 +1,117 @@
+/* ===== reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== página ===== */
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+  background: #0E1b2b;
+}
+
+h1 {
+  color: #C89B4B;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ===== card central ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #0E1b2b;
+}
+
+/* ===== campo de e-mail ===== */
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  color: #0E1b2b;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #C89B4B;
+  box-shadow: 0 0 0 3px rgba(200, 155, 75, 0.25);
+}
+
+/* ===== botão ===== */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  background: #C89B4B;
+  color: #0E1b2b;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #b38840;
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(200, 155, 75, 0.5);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* ===== área do código de 6 dígitos ===== */
+.codigo {
+  min-height: 48px;
+  padding: 12px;
+  border: 1px dashed #C89B4B;
+  border-radius: 4px;
+  background: #f7f3ea;
+  color: #0E1b2b;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+/* ===== telas menores ===== */
+@media (max-width: 800px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+}
