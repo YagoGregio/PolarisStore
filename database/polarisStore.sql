@@ -48,6 +48,12 @@ CREATE TABLE variacoes(
     FOREIGN KEY (id_produto) REFERENCES produtos(id_produto)
 );
 
+CREATE TABLE formas_pagamento(
+    id_forma_pagamento INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL UNIQUE,
+    ativo BOOLEAN DEFAULT TRUE
+);
+
 CREATE TABLE pedidos(
     id_pedido INT PRIMARY KEY AUTO_INCREMENT,
     id_cliente INT NOT NULL,
@@ -59,7 +65,7 @@ CREATE TABLE pedidos(
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
     FOREIGN KEY (id_endereco) REFERENCES enderecos(id_endereco),
-    FOREIGN KEY (id_forma_pagamento) REFERENCES formas_pagamentos(id_forma_pagamento)
+    FOREIGN KEY (id_forma_pagamento) REFERENCES formas_pagamento(id_forma_pagamento)
 );
 
 CREATE TABLE itens_pedido(
@@ -70,10 +76,4 @@ CREATE TABLE itens_pedido(
     preco_unitario DECIMAL(10, 2) NOT NULL,
     FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido),
     FOREIGN KEY (id_variacao) REFERENCES variacoes(id_variacao)
-);
-
-CREATE TABLE formas_pagamentos(
-    id_forma_pagamento INT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR(50) NOT NULL UNIQUE,
-    ativo BOOLEAN DEFAULT TRUE
 );
