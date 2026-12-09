@@ -3,11 +3,13 @@ USE polarisStore;
 
 CREATE TABLE clientes(
     id_cliente INT PRIMARY KEY AUTO_INCREMENT,
+    id_endereco INT NOT NULL,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
     telefone VARCHAR(15) NOT NULL,
-    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_endereco) REFERENCES enderecos(id_endereco)
 );
 
 CREATE TABLE enderecos(
