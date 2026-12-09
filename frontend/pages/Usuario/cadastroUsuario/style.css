@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  background: #0E1b2b;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+a {
+  color: #C89B4B;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #fff;
+}
+
+/* ===== topo ===== */
+.logo {
+  display: block;
+  max-width: 150px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #C89B4B;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: #b8c0cc;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ===== formulário ===== */
+.login-form {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px 25px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.login-form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  color: #0E1b2b;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #0E1b2b;
+  outline: none;
+  transition: 0.3s;
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+input:focus {
+  border-color: #C89B4B;
+  box-shadow: 0 0 0 3px rgba(200, 155, 75, 0.25);
+}
+
+/* campo com problema (adicione a classe "erro" pelo JS) */
+input.erro {
+  border-color: #c0392b;
+}
+
+/* ===== mensagem de erro / sucesso ===== */
+.msg {
+  display: block;
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  color: #c0392b;
+}
+
+.msg.sucesso {
+  color: #2e8b57;
+}
+
+/* ===== botão ===== */
+button[type="submit"] {
+  padding: 13px;
+  border: none;
+  border-radius: 4px;
+  background: #0E1b2b;
+  color: #C89B4B;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+  background: #C89B4B;
+  color: #0E1b2b;
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== rodapé do formulário ===== */
+.rodape {
+  color: #555;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* o card é branco, então o hover do link fica azul-marinho */
+.rodape a:hover {
+  color: #0E1b2b;
+}
+
+/* ===== telas menores ===== */
+@media (max-width: 480px) {
+  body {
+    padding: 30px 15px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .login-form {
+    padding: 25px 18px;
+  }
+}
