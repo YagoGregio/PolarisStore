@@ -78,9 +78,10 @@ CREATE TABLE itens_pedido(
     FOREIGN KEY (id_variacao) REFERENCES variacoes(id_variacao)
 );
 
+-- INSERT --
 USE polarisStore;
 
--- INSERT CLIENTES
+
 INSERT INTO clientes (nome, email, senha, telefone) VALUES
 ('Ana Silva', 'ana@gmail.com', '123456', '(11) 99999-1111'),
 ('João Santos', 'joao@gmail.com', '123456', '(11) 98888-2222'),
@@ -88,7 +89,7 @@ INSERT INTO clientes (nome, email, senha, telefone) VALUES
 ('Pedro Costa', 'pedro@gmail.com', '123456', '(31) 96666-4444'),
 ('Lucas Ferreira', 'lucas@gmail.com', '123456', '(41) 95555-5555');
 
--- INSERT ENDERECOS
+
 INSERT INTO enderecos
 (id_cliente, cep, rua, numero, complemento, bairro, cidade, estado) VALUES
 (1, '01001-000', 'Rua das Flores', '100', 'Apto 12', 'Centro', 'São Paulo', 'SP'),
@@ -97,7 +98,6 @@ INSERT INTO enderecos
 (4, '80010-000', 'Rua XV de Novembro', '500', NULL, 'Centro', 'Curitiba', 'PR'),
 (5, '40020-000', 'Avenida Sete', '700', 'Apto 5', 'Centro', 'Salvador', 'BA');
 
--- INSERT CATEGORIAS
 INSERT INTO categorias (nome) VALUES
 ('Camisetas'),
 ('Calças'),
@@ -105,7 +105,6 @@ INSERT INTO categorias (nome) VALUES
 ('Calçados'),
 ('Acessórios');
 
--- INSERT PRODUTOS
 INSERT INTO produtos
 (id_categoria, nome, descricao, preco, imagem_url, ativo) VALUES
 (1, 'Camiseta Básica', 'Camiseta básica de algodão', 49.90, 'camiseta.jpg', TRUE),
@@ -119,7 +118,6 @@ INSERT INTO produtos
 (5, 'Boné Esportivo', 'Boné ajustável', 39.90, 'bone.jpg', TRUE),
 (5, 'Bolsa Feminina', 'Bolsa casual de mão', 159.90, 'bolsa.jpg', TRUE);
 
--- INSERT VARIACOES
 INSERT INTO variacoes
 (id_produto, tamanho, cor, estoque) VALUES
 (1, 'P', 'Preto', 20),
@@ -139,14 +137,12 @@ INSERT INTO variacoes
 (9, 'Único', 'Preto', 20),
 (10, 'Único', 'Marrom', 5);
 
--- INSERT FORMAS DE PAGAMENTO
 INSERT INTO formas_pagamento (nome, ativo) VALUES
 ('Pix', TRUE),
 ('Cartão de Crédito', TRUE),
 ('Cartão de Débito', TRUE),
 ('Boleto Bancário', TRUE);
 
--- INSERT PEDIDOS
 INSERT INTO pedidos
 (id_cliente, id_endereco, id_forma_pagamento, status, frete, total) VALUES
 (1, 1, 1, 'Pendente', 15.00, 114.80),
@@ -155,7 +151,6 @@ INSERT INTO pedidos
 (4, 4, 1, 'Entregue', 18.00, 217.90),
 (5, 5, 4, 'Pendente', 10.00, 209.80);
 
--- INSERT ITENS_PEDIDO
 INSERT INTO itens_pedido
 (id_pedido, id_variacao, quantidade, preco_unitario) VALUES
 (1, 1, 2, 49.90),
