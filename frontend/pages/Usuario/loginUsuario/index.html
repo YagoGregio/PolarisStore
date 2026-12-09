@@ -1,11 +1,74 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login | Polaris Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-    
+
+    <main class="login-container">
+
+        <section class="login-apresentacao">
+
+            <img src="../../../../img/polaris-logo-transparente.png" alt="Polaris Store" class="logo">
+
+            <div class="mensagem">
+                <h1>Bem-vindo de volta!</h1>
+                <p>
+                    O seu shopping de confiança.
+                    Entre na sua conta e continue aproveitando nossas ofertas.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="login-formulario">
+
+            <form id="formLogin">
+
+                <h2>Entrar</h2>
+                <p class="subtitulo">Acesse sua conta Polaris Store</p>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="opcoes">
+
+                    <label class="lembrar">
+                        <input type="checkbox" id="lembrar">
+                        Lembrar-me
+                    </label>
+
+                    <a href="../esqueceuSenha/index.html">Esqueceu a senha?</a>
+
+                </div>
+
+                <button type="submit" class="btn-login">Entrar</button>
+
+                <p id="mensagemErro"></p>
+
+                <p class="cadastro">
+                    Ainda não possui uma conta?
+                    <a href="../esqueceuSenha/index.html">Cadastre-se</a>
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
 </body>
 </html>

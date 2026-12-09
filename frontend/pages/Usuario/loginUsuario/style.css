@@ -1,0 +1,518 @@
+/* ==========================================================
+   POLARIS STORE - LOGIN
+   Paleta:
+   --azul-escuro : #0E1B2B  (fundo, títulos)
+   --azul-medio  : #142B43  (gradiente)
+   --dourado     : #C89B4B  (destaques sobre fundo escuro, botão)
+   --dourado-cl  : #E3BF78  (hover, brilho)
+   --dourado-esc : #8F6417  (links sobre fundo branco, contraste ok)
+   --cinza-texto : #4A5568
+   --cinza-borda : #C9D1DB
+   ========================================================== */
+
+:root {
+    --azul-escuro: #0E1B2B;
+    --azul-medio: #142B43;
+    --dourado: #C89B4B;
+    --dourado-cl: #E3BF78;
+    --dourado-esc: #8F6417;
+    --cinza-texto: #4A5568;
+    --cinza-borda: #C9D1DB;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--azul-escuro);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--dourado-esc);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Sublinhado dourado que cresce da esquerda para a direita */
+a {
+    background-image: linear-gradient(var(--dourado), var(--dourado));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    padding-bottom: 2px;
+    transition: color 0.3s, background-size 0.35s ease;
+}
+
+a:hover {
+    color: var(--azul-escuro);
+    background-size: 100% 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+/* CONTAINER */
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* APRESENTAÇÃO */
+
+.login-apresentacao {
+    position: relative;
+    overflow: hidden;
+
+    width: 55%;
+    padding: 55px;
+
+    background:
+        radial-gradient(circle at 80% 20%,
+        rgba(200,155,75,0.18), transparent 38%),
+        linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* DETALHE DECORATIVO */
+
+.login-apresentacao::after {
+    content: "✦";
+    position: absolute;
+    right: 70px;
+    top: 35%;
+    font-size: 180px;
+    color: rgba(200,155,75,0.10);
+    pointer-events: none;
+    animation: flutuar 9s ease-in-out infinite;
+}
+
+/*
+   LOGO
+   O texto "POLARIS STORE" da imagem é azul-escuro e some no fundo escuro.
+   Solução aplicada: uma "placa" clara atrás do logo.
+
+   Alternativa 1: deixar o logo todo branco (perde as cores do urso):
+       filter: brightness(0) invert(1);
+   Alternativa 2 (melhor): pedir/gerar uma versão do PNG com as letras
+       claras e usar essa imagem no HTML.
+*/
+.logo {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+
+    background: #F7F4EC;
+    padding: 22px 28px;
+    border-radius: 18px;
+    border: 2px solid var(--dourado);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+
+    animation: descer 0.8s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.mensagem {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    max-width: 620px;
+    margin-bottom: 60px;
+}
+
+/* Linha dourada acima do título */
+.mensagem::before {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--dourado), var(--dourado-cl));
+    margin-bottom: 24px;
+
+    animation: crescerLinha 0.8s ease 0.5s both;
+}
+
+.mensagem h1 {
+    animation: subir 0.8s cubic-bezier(.2,.7,.2,1) 0.6s both;
+}
+
+.mensagem p {
+    animation: subir 0.8s cubic-bezier(.2,.7,.2,1) 0.8s both;
+}
+
+.mensagem h1 {
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 22px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+.mensagem p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #E8EDF3;
+    max-width: 520px;
+}
+
+/* FORMULÁRIO */
+
+.login-formulario {
+    width: 45%;
+    background: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px;
+}
+
+.login-formulario form {
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Cada item do formulário entra em sequência */
+.login-formulario form > * {
+    animation: subir 0.7s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.login-formulario form > :nth-child(1) { animation-delay: 0.25s; }
+.login-formulario form > :nth-child(2) { animation-delay: 0.35s; }
+.login-formulario form > :nth-child(3) { animation-delay: 0.45s; }
+.login-formulario form > :nth-child(4) { animation-delay: 0.55s; }
+.login-formulario form > :nth-child(5) { animation-delay: 0.65s; }
+.login-formulario form > :nth-child(6) { animation-delay: 0.75s; }
+.login-formulario form > :nth-child(7) { animation-delay: 0.85s; }
+.login-formulario form > :nth-child(8) { animation-delay: 0.95s; }
+
+.login-formulario h2 {
+    color: var(--azul-escuro);
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+/* Linha dourada abaixo do "Entrar" */
+.login-formulario h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--dourado);
+    margin-top: 14px;
+}
+
+.subtitulo {
+    color: var(--cinza-texto);
+    margin-bottom: 40px;
+    font-size: 18px;
+}
+
+/* CAMPOS */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.campo label {
+    color: var(--azul-escuro);
+    font-weight: 700;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.campo:focus-within label {
+    color: var(--dourado-esc);
+}
+
+.campo input {
+    padding: 18px;
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    color: var(--azul-escuro);
+    transition: 0.3s;
+}
+
+.campo input::placeholder {
+    color: #8A96A6;
+}
+
+.campo input:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 4px rgba(200,155,75,0.22);
+}
+
+/* OPÇÕES */
+
+.opcoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    margin-bottom: 30px;
+    gap: 10px;
+}
+
+.lembrar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.lembrar input {
+    accent-color: var(--dourado);
+    width: 17px;
+    height: 17px;
+}
+
+/* BOTÃO */
+
+.btn-login {
+    width: 100%;
+    padding: 19px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--dourado);
+    color: var(--azul-escuro);
+
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    box-shadow: 0 8px 20px rgba(200,155,75,0.35);
+    cursor: pointer;
+    transition: 0.3s;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Faixa de brilho que atravessa o botão no hover */
+.btn-login::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.btn-login:hover:not(:disabled)::after {
+    animation: brilho 0.9s ease;
+}
+
+.btn-login:hover {
+    background: var(--azul-escuro);
+    color: var(--dourado-cl);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(14,27,43,0.35);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+/* MENSAGENS */
+
+#mensagemErro {
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#mensagemErro.erro {
+    color: #B3261E;
+    animation: tremer 0.45s ease;
+}
+
+#mensagemErro.sucesso {
+    color: #2E7D32;
+    animation: subir 0.5s ease both;
+}
+
+.btn-login:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cadastro {
+    text-align: center;
+    margin-top: 35px;
+    color: var(--cinza-texto);
+    font-size: 15px;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes descer {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes crescerLinha {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 70px;
+        opacity: 1;
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        color: rgba(200,155,75,0.08);
+    }
+
+    50% {
+        transform: translateY(-22px) rotate(8deg) scale(1.05);
+        color: rgba(200,155,75,0.16);
+    }
+}
+
+@keyframes brilho {
+    from { left: -80%; }
+    to   { left: 130%; }
+}
+
+@keyframes tremer {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+}
+
+@keyframes aparecerSuave {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Com "reduzir movimento" ligado no sistema: mantém só fades e cores,
+   e tira os movimentos grandes (subir, descer, flutuar, tremer, brilho) */
+@media (prefers-reduced-motion: reduce) {
+    .login-apresentacao::after {
+        animation: none;
+    }
+
+    .logo,
+    .mensagem::before,
+    .mensagem h1,
+    .mensagem p,
+    .login-formulario form > *,
+    #mensagemErro.sucesso {
+        animation-name: aparecerSuave;
+    }
+
+    #mensagemErro.erro,
+    .btn-login:hover:not(:disabled)::after {
+        animation: none;
+    }
+
+    .btn-login:hover {
+        transform: none;
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-apresentacao {
+        width: 100%;
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .logo {
+        max-width: 350px;
+        padding: 16px 20px;
+    }
+
+    .mensagem {
+        margin-top: 50px;
+        margin-bottom: 15px;
+    }
+
+    .mensagem h1 {
+        font-size: 34px;
+    }
+
+    .mensagem p {
+        font-size: 17px;
+    }
+
+    .login-formulario {
+        width: 100%;
+        padding: 45px 25px;
+    }
+
+    .login-formulario h2 {
+        font-size: 40px;
+    }
+
+}
