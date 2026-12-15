@@ -2,7 +2,7 @@ const form = document.getElementById('formCadastro');
 const msg = document.getElementById('mensagem');
 const campo = id => document.getElementById(id);
 
-// ---- Máscaras ----
+
 campo('cpf').addEventListener('input', e => {
   let v = e.target.value.replace(/\D/g, '').slice(0, 11);
   v = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
@@ -14,7 +14,6 @@ campo('telefone').addEventListener('input', e => {
   e.target.value = v;
 });
 
-// ---- Validação de CPF ----
 function cpfValido(cpf) {
   cpf = cpf.replace(/\D/g, '');
   if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
@@ -31,8 +30,6 @@ function erro(texto) {
   msg.className = 'msg erro';
   msg.textContent = texto;
 }
-
-// ---- "Banco de dados" local ----
 
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -63,4 +60,40 @@ form.addEventListener('submit', e => {
   msg.textContent = 'Cadastro realizado! Redirecionando para o login...';
   form.reset();
   setTimeout(() => (window.location.href = '../index.html'), 1500);
+});
+
+const btnCadastrar = document.getElementById('btnCadastrar');
+btnCadastrar.addEventListener('click', (event) => {
+    const email = campo('email').value.trim();
+    const senha = campo('senha').value;
+    const confirmar = campo('confirmarSenha').value;
+    const nome = campo('nome').value.trim();
+    const cpf = campo('cpf').value.trim();
+    const telefone = campo('telefone').value.trim();
+
+    if(!nome || !email || !cpf || !telefone || !senha || !confirmar) {
+        erro('Preencha todos os campos.');
+        return;
+    }else if(!/^\S+@\S+\.\S+$/.test(email)) {
+        erro('Digite um e-mail válido.');
+        return;
+    }else if(!cpfValido(cpf)) {
+        erro('CPF inválido.');
+        return;
+    }else if(telefone.replace(/\D/g, '').length < 10) {
+        erro('Telefone inválido.');
+        return;
+    }else if(senha.length < 6) {
+        erro('A senha deve ter pelo menos 6 caracteres.');
+        return;
+    }else if(senha !== confirmar) {
+        erro('As senhas não conferem.');
+        return;
+    }else {
+       setTimeout(() => {
+        window.location.href = '../loginUsuario/index.html';
+       }, 1000);
+       msg.className = 'msg ok';
+       msg.textContent = 'Cadastro realizado! Redirecionando para o login...';
+    }
 });
