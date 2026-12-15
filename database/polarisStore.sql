@@ -1,8 +1,7 @@
+
 DROP DATABASE IF EXISTS polarisStore;
 CREATE DATABASE polarisStore;
 USE polarisStore;
-
--- TABELAS --
 
 CREATE TABLE clientes(
     id_cliente INT PRIMARY KEY AUTO_INCREMENT,
@@ -89,15 +88,11 @@ CREATE TABLE itens_pedido(
     FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido)
 );
 
--- FKs circulares (adicionadas depois que as duas tabelas existem) --
-
 ALTER TABLE clientes
-    ADD FOREIGN KEY (id_endereco) REFERENCES enderecos(id_endereco);
+ADD FOREIGN KEY (id_endereco) REFERENCES enderecos(id_endereco);
 
 ALTER TABLE enderecos
-    ADD FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido);
-
--- INSERT --
+ADD FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido);
 
 INSERT INTO clientes (nome, email, senha, telefone) VALUES
 ('Ana Silva', 'ana@gmail.com', '123456', '(11) 99999-1111'),
@@ -114,7 +109,6 @@ INSERT INTO enderecos
 (4, '80010-000', 'Rua XV de Novembro', '500', NULL, 'Centro', 'Curitiba', 'PR'),
 (5, '40020-000', 'Avenida Sete', '700', 'Apto 5', 'Centro', 'Salvador', 'BA');
 
--- endereço principal de cada cliente
 UPDATE clientes SET id_endereco = id_cliente;
 
 INSERT INTO categorias (nome) VALUES
@@ -170,7 +164,6 @@ INSERT INTO pedidos
 (1, 4, 4, 'Entregue', 'Pix', 18.00, 217.90),
 (4, 5, 5, 'Pendente', 'Boleto Bancário', 10.00, 319.80);
 
--- vincula cada endereço ao pedido feito com ele
 UPDATE enderecos SET id_pedido = id_endereco;
 
 INSERT INTO itens_pedido
@@ -183,8 +176,6 @@ INSERT INTO itens_pedido
 (7, 4, 1, 199.90),
 (5, 5, 1, 149.90),
 (10, 5, 1, 159.90);
-
--- SELECT --
 
 SELECT * FROM clientes;
 SELECT * FROM enderecos;
